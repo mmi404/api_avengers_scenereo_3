@@ -1,0 +1,29 @@
+groups:
+  - name: demo_app_alerts
+    rules:
+      - alert: HighCPUUsage
+        expr: (100 - (avg by (instance) (rate(node_cpu_seconds_total{mode="idle"}[5m])) * 100)) > 70
+        for: 2m
+        labels:
+          severity: warning
+        annotations:
+          summary: "High CPU usage detected"
+          description: "CPU usage is above 70% for more than 2 minutes"
+
+      - alert: AppDown
+        expr: up{job="demo-app"} == 0
+        for: 1m
+        labels:
+          severity: critical
+        annotations:
+          summary: "Demo app is down"
+          description: "The demo application is not responding"
+
+      - alert: HighResponseTime
+        expr: app_response_time_seconds > 2
+        for: 1m
+        labels:
+          severity: warning
+        annotations:
+          summary: "High response time"
+          description: "App response time is above 2 seconds"
